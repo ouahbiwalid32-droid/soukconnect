@@ -9,6 +9,13 @@ class SoukConnectError(Exception):
     """Racine de toutes les erreurs métier du projet."""
 
 
+ErreurSoukConnect = SoukConnectError
+
+
+class PaiementRefuse(SoukConnectError):  # noqa: N818
+    """Exception levée lorsqu'un moyen de paiement refuse une transaction."""
+
+
 class StockInsuffisantError(SoukConnectError):
     """La quantité demandée dépasse le stock disponible."""
 
@@ -31,3 +38,7 @@ class PanierVideError(SoukConnectError):
 
 class TransitionInterditeError(SoukConnectError):
     """Le statut actuel de la commande n'autorise pas cette action."""
+
+
+# Alias pour conserver la compatibilité avec le TP3
+TransitionInterdite = TransitionInterditeError
