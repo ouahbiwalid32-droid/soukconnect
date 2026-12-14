@@ -9,17 +9,16 @@
 Plateforme SaaS de vente en ligne pour les coopératives d'artisans marocains.
 Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA, Settat).
 
-## Binôme
+## Réalisateur et encadrant
 
-| Nom | Compte GitHub | Rôle au TP1 |
-|---|---|---|
-| Prénom NOM | @compte1 | pilote |
-| Prénom NOM | @compte2 | copilote |
+Walid Ouahbi 
+M.Mouhsine Lakhdissi
+
 
 ## Installer le projet
 
 ```bash
-git clone https://github.com/<compte>/soukconnect.git
+git clone https://github.com/ouahbiwalid32-droid/soukconnect.git
 cd soukconnect
 python -m venv .venv
 # Windows (PowerShell) : .venv\Scripts\Activate.ps1
