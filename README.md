@@ -12,6 +12,8 @@ Projet fil rouge du module M114 · Développement web et génie logiciel (INNIA,
 ## Réalisateur et encadrant
 
 Walid Ouahbi 
+
+
 M.Mouhsine Lakhdissi
 
 
