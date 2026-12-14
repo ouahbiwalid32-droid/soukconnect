@@ -1,4 +1,4 @@
-name: Tests SoukConnect
+name: Tests Automatises - TP1
 
 on:
   push:
