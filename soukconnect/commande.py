@@ -8,7 +8,7 @@ from decimal import Decimal
 from enum import Enum
 
 from soukconnect.client import Client
-from soukconnect.exceptions import PanierVide, StockInsuffisant, TransitionInterdite
+from soukconnect.exceptions import PanierVideError, StockInsuffisantError, TransitionInterditeError
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit
 
@@ -53,7 +53,7 @@ class Commande:
 
     def __init__(self, client: Client, lignes: list[LigneCommande]):
         if not lignes:
-            raise PanierVide("Une commande contient au moins une ligne")
+            raise PanierVideError("Une commande contient au moins une ligne")
         self._numero = f"SC-{next(Commande._numeros)}"
         self._client = client
         self._lignes = tuple(lignes)
@@ -64,13 +64,13 @@ class Commande:
     def depuis_panier(cls, panier: Panier) -> Commande:
         """Réserve le stock de chaque ligne (tout ou rien), crée la commande, vide le panier."""
         if panier.est_vide():
-            raise PanierVide("Le panier est vide")
+            raise PanierVideError("Le panier est vide")
         reservees: list[tuple[Produit, int]] = []
         try:
             for ligne in panier.lignes:
                 ligne.produit.reserver(ligne.quantite)
                 reservees.append((ligne.produit, ligne.quantite))
-        except StockInsuffisant:
+        except StockInsuffisantError:
             for produit, quantite in reservees:  # on défait ce qui a été réservé
                 produit.liberer(quantite)
             raise
@@ -118,7 +118,7 @@ class Commande:
     # --- Cycle de vie --------------------------------------------------------------
     def _changer_statut(self, nouveau: StatutCommande) -> None:
         if nouveau not in TRANSITIONS[self._statut]:
-            raise TransitionInterdite(
+            raise TransitionInterditeError(
                 f"{self._numero} : impossible de passer de « {self._statut.value} » "
                 f"à « {nouveau.value} »"
             )

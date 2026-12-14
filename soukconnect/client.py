@@ -1,12 +1,8 @@
-
 import re
 
 
 class Client:
-    _EMAIL_PATTERN = re.compile(
-        r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$",
-        re.IGNORECASE
-    )
+    _EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.IGNORECASE)
 
     def __init__(self, nom, email, ville, est_pro=False):
         if not nom:

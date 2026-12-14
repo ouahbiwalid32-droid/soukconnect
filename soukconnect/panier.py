@@ -1,4 +1,3 @@
-
 """Le panier : ce que le client s'apprête à commander."""
 
 from __future__ import annotations
@@ -94,10 +93,7 @@ class Panier:
 
     def sous_total(self) -> Decimal:
         """Retourne le montant total du panier."""
-        return sum(
-            (ligne.sous_total() for ligne in self._lignes.values()),
-            Decimal("0")
-        )
+        return sum((ligne.sous_total() for ligne in self._lignes.values()), Decimal("0"))
 
     def est_vide(self) -> bool:
         """Indique si le panier ne contient aucun produit."""

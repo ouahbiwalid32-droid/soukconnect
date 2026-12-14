@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 
 from soukconnect.client import Client
-from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
+from soukconnect.exceptions import QuantiteInvalideError, StockInsuffisantError
 from soukconnect.panier import Panier
 from soukconnect.produit import Produit
 
@@ -44,13 +44,13 @@ def test_ajouter_deux_fois_le_meme_produit_cumule_la_quantite():
 def test_on_ne_peut_pas_depasser_le_stock():
     panier, produit = nouveau_panier(), huile(stock=3)
     panier.ajouter(produit, 2)
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         panier.ajouter(produit, 2)  # 4 > 3
     assert panier.quantite_de(produit) == 2
 
 
 def test_une_quantite_nulle_est_refusee():
-    with pytest.raises(QuantiteInvalide):
+    with pytest.raises(QuantiteInvalideError):
         nouveau_panier().ajouter(huile(), 0)
 
 
@@ -79,7 +79,7 @@ def test_changer_la_quantite():
     panier.ajouter(produit, 1)
     panier.changer_quantite(produit, 4)
     assert panier.quantite_de(produit) == 4
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         panier.changer_quantite(produit, 6)
 
 

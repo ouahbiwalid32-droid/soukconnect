@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 
 from soukconnect.cooperative import Cooperative
-from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
+from soukconnect.exceptions import QuantiteInvalideError, StockInsuffisantError
 from soukconnect.produit import Produit
 
 
@@ -43,14 +43,14 @@ def test_reserver_diminue_le_stock():
 
 def test_le_stock_ne_devient_jamais_negatif():
     huile = creer_huile(stock=2)
-    with pytest.raises(StockInsuffisant):
+    with pytest.raises(StockInsuffisantError):
         huile.reserver(3)
     assert huile.stock == 2  # rien n'a bougé
 
 
 @pytest.mark.parametrize("quantite", [0, -1, 2.5, "3", True])
 def test_une_quantite_invalide_est_refusee(quantite):
-    with pytest.raises(QuantiteInvalide):
+    with pytest.raises(QuantiteInvalideError):
         creer_huile().reserver(quantite)
 
 

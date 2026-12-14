@@ -6,7 +6,7 @@ import re
 from decimal import Decimal
 
 from soukconnect.cooperative import Cooperative
-from soukconnect.exceptions import QuantiteInvalide, StockInsuffisant
+from soukconnect.exceptions import QuantiteInvalideError, StockInsuffisantError
 from soukconnect.outils import arrondir
 
 MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
@@ -15,7 +15,7 @@ MOTIF_SKU = re.compile(r"^[A-Z]{3}-[0-9]{2,4}$")  # ex. ARG-250, TAP-01
 def verifier_quantite(quantite: int) -> None:
     """Refuse toute quantité qui n'est pas un entier strictement positif."""
     if isinstance(quantite, bool) or not isinstance(quantite, int) or quantite <= 0:
-        raise QuantiteInvalide(f"Quantité invalide : {quantite!r}")
+        raise QuantiteInvalideError(f"Quantité invalide : {quantite!r}")
 
 
 class Produit:
@@ -85,7 +85,7 @@ class Produit:
     def verifier_disponibilite(self, quantite: int) -> None:
         """Lève StockInsuffisant si la quantité ne peut pas être servie."""
         if not self.est_disponible(quantite):
-            raise StockInsuffisant(self._sku, quantite, self._stock)
+            raise StockInsuffisantError(self._sku, quantite, self._stock)
 
     def reserver(self, quantite: int) -> None:
         """Retire du stock la quantité commandée ; refuse un stock négatif."""
