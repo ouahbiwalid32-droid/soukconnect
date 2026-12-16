@@ -1,0 +1,12 @@
+# Prédictions — TP4 (IA éteinte)
+
+| Besoin de SoukConnect | Structure choisie | Opération dominante | Complexité prédite |
+|---|---|---|---|
+| Annuler la dernière modification du panier | Pile (`list`) | Empiler / dépiler (`append` / `pop`) | O(1) |
+| Préparer les commandes dans l'ordre d'arrivée | File (`deque`) | Ajouter / retirer en tête (`append` / `popleft`) | O(1) |
+| Retrouver un produit par sa référence (SKU) | Dictionnaire (`dict`) | Accès par clé (`dict[sku]`) | O(1) en moyenne |
+| Retirer le premier élément d'une liste Python (`list.pop(0)`) | Liste Python (`list`) | Décalage des éléments restants | O(n) |
+
+**Prédiction :** si la recherche linéaire prend 1 unité pour 1 000 produits, elle prendra environ 100 unités pour 100 000 produits.
+
+**Remarque :** les complexités O(1) sont des complexités moyennes pour les opérations de pile, de file et de recherche par dictionnaire.

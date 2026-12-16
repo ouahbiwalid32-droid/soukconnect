@@ -22,3 +22,4 @@ dist/
 # Fichiers des systèmes d'exploitation
 .DS_Store
 Thumbs.db
+.venv-py310/
