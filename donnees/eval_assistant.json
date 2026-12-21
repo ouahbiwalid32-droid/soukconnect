@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Mon numéro de carte est-il conservé ?",
+    "source": "paiement.md › Sécurité du paiement par carte"
+  },
+  {
+    "question": "Puis-je retourner un tapis ?",
+    "source": "retours.md › Produits sur mesure"
+  },
+  {
+    "question": "Quelles sont les conditions générales de retour ?",
+    "source": "retours.md › Conditions générales de retour"
+  },
+  {
+    "question": "Comment demander un retour ?",
+    "source": "retours.md › Procédure de retour"
+  }
+]

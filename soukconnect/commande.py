@@ -70,6 +70,7 @@ class Commande:
         client: Client,
         lignes: list[LigneCommande],
         remise: PolitiqueRemise | None = None,
+        livraison=None,
     ):
         if not lignes:
             raise PanierVideError("Une commande contient au moins une ligne")
@@ -78,6 +79,7 @@ class Commande:
         self._client = client
         self._lignes = tuple(lignes)
         self._remise = remise if remise is not None else SansRemise()
+        self._livraison = livraison
         self._statut = StatutCommande.EN_ATTENTE
         self._historique = [StatutCommande.EN_ATTENTE]
         self._recu: RecuPaiement | None = None
@@ -87,6 +89,7 @@ class Commande:
         cls,
         panier: Panier,
         remise: PolitiqueRemise | None = None,
+        livraison=None,
     ) -> Commande:
         """Réserve le stock, crée la commande et vide le panier."""
         if panier.est_vide():
@@ -114,7 +117,7 @@ class Commande:
             for ligne in panier.lignes
         ]
 
-        commande = cls(panier.client, lignes, remise)
+        commande = cls(panier.client, lignes, remise, livraison)
         panier.vider()
 
         return commande
@@ -168,6 +171,9 @@ class Commande:
 
         if self.sous_total() > SEUIL_LIVRAISON_GRATUITE:
             return Decimal("0")
+
+        if self._livraison is not None:
+            return self._livraison.calculer(self._client.ville)
 
         return FRAIS_LIVRAISON
 
